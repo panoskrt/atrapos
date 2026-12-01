@@ -47,6 +47,11 @@ map_env HSTS Hosting__Hsts
 
 # Default the public URLs to the service's own Render URL; set them explicitly when using a custom domain.
 if [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+  # Render terminates TLS and is the only way in, so trust its X-Forwarded-Proto. Without this the app sees plain
+  # http and builds http:// OAuth redirect URIs (Google rejects them). Defaulted here so a service created in the
+  # dashboard, which never reads render.yaml, gets it too.
+  export Hosting__ForwardedHeaders="${Hosting__ForwardedHeaders:-true}"
+  export Hosting__Hsts="${Hosting__Hsts:-true}"
   export App__PublicBaseUrl="${App__PublicBaseUrl:-$RENDER_EXTERNAL_URL}"
   export Suunto__RedirectUri="${Suunto__RedirectUri:-${App__PublicBaseUrl}/auth/callback}"
 fi

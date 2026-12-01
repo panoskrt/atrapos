@@ -31,7 +31,7 @@ public sealed class SuuntoOAuthClient(HttpClient http, IOptions<SuuntoOptions> o
         var query = new Dictionary<string, string>
         {
             ["response_type"] = "code",
-            ["client_id"] = _o.ClientId,
+            ["client_id"] = _o.ClientId.Trim(),
             ["redirect_uri"] = _o.RedirectUri,
             ["state"] = state,
         };
@@ -81,15 +81,19 @@ public sealed class SuuntoOAuthClient(HttpClient http, IOptions<SuuntoOptions> o
         {
             Content = new FormUrlEncodedContent(form),
         };
-        var basic = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_o.ClientId}:{_o.ClientSecret}"));
+        // Values pasted into a hosting dashboard easily pick up a trailing space or newline, which Suunto rejects.
+        var basic = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_o.ClientId.Trim()}:{_o.ClientSecret.Trim()}"));
         req.Headers.Authorization = new AuthenticationHeaderValue("Basic", basic);
 
         using var res = await http.SendAsync(req, ct);
         if (!res.IsSuccessStatusCode)
         {
             var body = await res.Content.ReadAsStringAsync(ct);
+            var detail = res.StatusCode == System.Net.HttpStatusCode.Unauthorized
+                ? $" Credentials used: client id {Fingerprint(_o.ClientId)}, client secret {Fingerprint(_o.ClientSecret)}."
+                : "";
             throw new SuuntoAuthException(
-                $"Suunto token request failed ({(int)res.StatusCode}): {Truncate(body, 300)}", (int)res.StatusCode);
+                $"Suunto token request failed ({(int)res.StatusCode}): {Truncate(body, 300)}.{detail}", (int)res.StatusCode);
         }
 
         return await res.Content.ReadFromJsonAsync<SuuntoTokenResponse>(ct)
@@ -98,6 +102,16 @@ public sealed class SuuntoOAuthClient(HttpClient http, IOptions<SuuntoOptions> o
 
     private static string ToQuery(Dictionary<string, string> q) =>
         string.Join('&', q.Select(kv => $"{kv.Key}={Uri.EscapeDataString(kv.Value)}"));
+
+    /// <summary>Identifies a credential in logs without revealing it: its length, the first 12 hex digits of the SHA-256
+    /// of the trimmed value (compare with <c>printf %s "$VALUE" | sha256sum</c>), and any whitespace that was trimmed.</summary>
+    internal static string Fingerprint(string value)
+    {
+        var trimmed = value.Trim();
+        var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(trimmed)))[..12];
+        var note = trimmed.Length == value.Length ? "" : $", {value.Length - trimmed.Length} whitespace char(s) trimmed";
+        return $"(length {trimmed.Length}, sha256 {hash}{note})";
+    }
 
     private static string Truncate(string s, int max) => s.Length <= max ? s : s[..max] + "…";
 }
