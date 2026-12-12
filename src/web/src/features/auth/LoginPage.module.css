@@ -167,6 +167,37 @@
   margin-top: 1px;
 }
 
+.zlapi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel-2) 80%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 140ms ease;
+}
+
+.zlapi:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.zlapi svg {
+  flex-shrink: 0;
+}
+
+.zlapi strong {
+  display: block;
+}
+
+.zlapi strong + span {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 .footer {
   margin: 0;
   font-size: 12px;

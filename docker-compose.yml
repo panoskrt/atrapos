@@ -38,6 +38,8 @@ services:
       ConnectionStrings__Db: "Host=db;Port=5432;Database=routepoi;Username=routepoi;Password=${POSTGRES_PASSWORD:-routepoi}"
       App__PublicBaseUrl: http://localhost:5080
       App__RequireOAuthState: ${REQUIRE_OAUTH_STATE:-true}
+      # Link to the companion zlAPI app on the login page and in the main menu. Set ZLAPI_URL= (empty) to hide it.
+      App__ZlapiUrl: ${ZLAPI_URL-https://zlapi.onrender.com/}
       Google__ClientId: ${GOOGLE_CLIENT_ID:-}
       Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
       # Optional: restrict sign-in to these accounts. Empty = any Google or Suunto account.

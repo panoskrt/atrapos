@@ -27,7 +27,7 @@ public static class AdminConfigEndpoints
     /// <summary>Shown read-only: these come from appsettings or the environment and need a restart to change.</summary>
     private static readonly string[] ReadOnlyKeys =
     [
-        "App:PublicBaseUrl", "App:RequireOAuthState",
+        "App:PublicBaseUrl", "App:RequireOAuthState", "App:ZlapiUrl",
         "Auth:SessionLifetime", "Auth:SessionRevalidationInterval",
         "Google:ClientId", "Google:ClientSecret",
         "Suunto:Mode", "Suunto:ClientId", "Suunto:ClientSecret", "Suunto:SubscriptionKey",
