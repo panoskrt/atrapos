@@ -23,6 +23,14 @@ var builder = WebApplication.CreateBuilder(args);
 if (!builder.Environment.IsEnvironment("Testing"))
     builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
+// DATABASE_URL (postgres://user:password@host:port/db) overrides the connection string from appsettings;
+// an explicit ConnectionStrings__Db environment variable still wins over it.
+var databaseUrl = builder.Configuration[DatabaseUrl.EnvironmentVariable];
+if (!builder.Environment.IsEnvironment("Testing") &&
+    !string.IsNullOrWhiteSpace(databaseUrl) &&
+    string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ConnectionStrings__Db")))
+    builder.Configuration["ConnectionStrings:Db"] = DatabaseUrl.ToConnectionString(databaseUrl);
+
 builder.Services.AddSerilog((_, lc) => lc
     .ReadFrom.Configuration(builder.Configuration)
     .Enrich.FromLogContext()
