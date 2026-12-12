@@ -5,6 +5,7 @@
 ### Added
 
 - A link to the companion zlAPI app, with its logo, on the login page and in the main menu. It opens in a new tab. Change the address with `ZLAPI_URL` (`App__ZlapiUrl` outside Docker Compose), or set it empty to hide the link.
+- `DATABASE_URL` connects the app to an existing PostgreSQL/PostGIS database, such as a managed one, given as `postgres://user:password@host:port/database` (optionally with `?sslmode=require`). An explicit `ConnectionStrings__Db` still takes precedence. Docker Compose ignores it and keeps using its own `db` service.
 
 ## 2026-11-14
 

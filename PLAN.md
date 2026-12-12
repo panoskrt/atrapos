@@ -213,7 +213,7 @@ sync_log         id, user_id, entity (route|poi), entity_id, op, http_status, me
 GET  /auth/login            → 302 Suunto authorize (state cookie)
 GET  /auth/callback         → code exchange, session cookie, → /library
 POST /auth/logout           POST /auth/disconnect (deauthorize)
-GET  /api/me
+GET  /api/me                GET /api/links (public: companion-app links)
 
 GET  /api/routes            GET/PUT/DELETE /api/routes/{id}
 POST /api/routes            POST /api/routes/{id}/reverse | split | trim

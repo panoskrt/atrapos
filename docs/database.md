@@ -29,7 +29,7 @@ Atrapos stores everything in a single **PostgreSQL 17 + PostGIS 3.5** database (
 | Primary keys | `uuid` (app-generated, `Guid.CreateVersion7()`), except `sync_log` (`bigint`) and `data_protection_keys` (`integer`) |
 | Time | All timestamps are `timestamp with time zone` (UTC in practice) |
 | Coordinate system | WGS84, SRID **4326**, X = longitude, Y = latitude |
-| Connection string | `ConnectionStrings:Db` (env: `ConnectionStrings__Db`) |
+| Connection string | `ConnectionStrings:Db` (env: `ConnectionStrings__Db`), or `DATABASE_URL` as `postgres://user:password@host:port/database[?sslmode=require]`; an explicit `ConnectionStrings__Db` wins |
 | Schema | `public` (default) |
 
 Tables:

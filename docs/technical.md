@@ -146,6 +146,7 @@ All paths except those marked *public* require a session cookie. All non-GET/HEA
 | POST | `/auth/disconnect` | Revoke and forget Suunto tokens |
 | GET | `/api/me` | Display name, Suunto mode, `connected`, Google/Suunto linkage, Google email |
 | GET / PUT | `/api/settings` | `defaultMap`, `units` (`metric`/`imperial`), `theme` (`dark`/`light`), `design` (`classic`/`alpine`/`soft`); validated, 400 with per-field errors |
+| GET | `/api/links` | *public.* `{zlapiUrl}`: links to companion apps for the login page and main menu; `null` hides one |
 | GET | `/healthz` | *public.* `200 {status:"ok"}` if the DB is reachable, else `503` |
 
 ### Routes and POIs
@@ -374,9 +375,9 @@ Settings come from `appsettings.json`, `appsettings.{Environment}.json`, `appset
 
 | Section | Purpose |
 |---|---|
-| `ConnectionStrings:Db` | Npgsql connection string (required) |
+| `ConnectionStrings:Db` | Npgsql connection string (required). `DATABASE_URL` (`postgres://user:password@host:port/db`) is converted into it at startup unless `ConnectionStrings__Db` is set explicitly (`DatabaseUrl`) |
 | `Database:MigrateOnStartup` | Apply EF migrations at startup (default `true`) |
-| `App` | `PublicBaseUrl`, `RequireOAuthState` |
+| `App` | `PublicBaseUrl`, `RequireOAuthState`, `ZlapiUrl` (zlAPI link; empty hides it, invalid falls back to the default) |
 | `Suunto` | `Mode`, `ClientId`, `ClientSecret`, `SubscriptionKey`, base URLs, `RedirectUri` (validated on start; missing credential aborts startup) |
 | `Google` | `ClientId`, `ClientSecret` (optional) |
 | `Auth` | `SessionLifetime`, `SessionRevalidationInterval`, allowlists |
@@ -407,7 +408,7 @@ npm --prefix src/web install && npm --prefix src/web run dev   # http://localhos
 
 Put secrets in `appsettings.Local.json` (template: `appsettings.Local.json.example`). Suunto must redirect to the registered `http://localhost:5080/auth/callback`; the session cookie works on both ports and the API then sends the user on to 5173. Do not run the `api` compose service at the same time (port clash).
 
-**Hosting for others:** put a TLS reverse proxy in front, set `App__PublicBaseUrl`, `Suunto__RedirectUri`, update the redirect URIs at Suunto and Google, set `FORWARDED_HEADERS=true` (+ `TRUSTED_PROXIES`), then `HSTS=true`. Details in the README. Run **one** API instance.
+**Hosting for others:** put a TLS reverse proxy in front (or use a platform that terminates TLS), set `App__PublicBaseUrl`, `Suunto__RedirectUri`, update the redirect URIs at Suunto and Google, set `FORWARDED_HEADERS=true` (+ `TRUSTED_PROXIES`), then `HSTS=true`. Details in the README. Run **one** API instance.
 
 **Health:** `GET /healthz`. **Database:** see database.md §11 for backup and restore; always back up `data_protection_keys` with the data.
 

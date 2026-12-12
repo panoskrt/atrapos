@@ -27,7 +27,7 @@ Atrapos lets you plan routes on a map, add points of interest (POIs), and send b
 - **Your data stays in this app** until you press a **Push** button. Nothing is sent to Suunto automatically.
 - **Suunto changes come to you only when you ask.** Use **Refresh from Suunto** to fetch changes made in the Suunto app.
 
-The main menu has three pages: **Library** (your routes), **All POIs** and **GPX tools**. It sits in a rail on the left, or along the top if you choose that in your profile. Your account menu (top right) holds your profile, Suunto connection and sign out.
+The main menu has three pages: **Library** (your routes), **All POIs** and **GPX tools**, plus a **zlAPI** link that opens the companion hiking-planning app in a new tab. It sits in a rail on the left, or along the top if you choose that in your profile. Your account menu (top right) holds your profile, Suunto connection and sign out.
 
 ## 2. Signing in
 
@@ -44,6 +44,7 @@ Good to know:
 - Suunto sign-in uses Suunto's own page. This app never sees your Suunto password.
 - If your sign-in is refused with a message about the allowlist, the owner of this app limits who may use it. Ask them to add you.
 - Sessions last for weeks. Use **Sign out** in the account menu on a shared computer.
+- The **zlAPI** card under the sign-in buttons opens the companion hiking-planning app in a new tab. It needs no sign-in here.
 
 ### Connecting Suunto to a Google account
 

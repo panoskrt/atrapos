@@ -54,6 +54,9 @@ Routes go through Suunto's **Route API** and POIs through its **POI API**. The t
 - From a Google account, choose **Connect Suunto** in the account menu to associate your Suunto account; existing Suunto routes and POIs are merged into the Google account, keeping the Suunto account's copy if a route or POI is already present
 - **Disconnect Suunto** revokes this app's access while keeping you signed in with Google; a Suunto-only account is signed out when disconnected
 
+**zlAPI link**
+- The login page and the main menu link to the companion [zlAPI](https://zlapi.onrender.com/) hiking-planning app, opened in a new tab; set `ZLAPI_URL` to change the address or empty to hide it
+
 **Admin UI** (opt-in, for whoever runs the instance)
 - Browse, edit and delete every user, route, POI (including soft-deleted ones), source file, sync log entry and error log entry, with search, filters and paging
 - **Statistics** for any date range: new users, routes, POIs, imports, Suunto pushes and errors per day, week or month
@@ -199,8 +202,9 @@ The defaults suit one machine. To serve others over the internet:
 2. Set `App__PublicBaseUrl` and `Suunto__RedirectUri` to your public https URLs, and update the redirect URI in the Suunto API Zone and the Google client (`https://your-host/auth/google-callback`).
 3. Set `FORWARDED_HEADERS=true` (and `TRUSTED_PROXIES` to the proxy's IP where you can), so sessions get `Secure` cookies and rate limits count the real client address. Without it behind a proxy, every user shares the proxy's address and its limit.
 4. Set `HSTS=true` once https works, and redirect http to https at the proxy.
-5. Consider `ALLOWED_GOOGLE_EMAILS` / `ALLOWED_SUUNTO_USERNAMES`, and self-hosting BRouter and Open Topo Data (see Limitations), since all users share their fair-use quotas.
-6. Review the footer and the **Privacy and terms** (`/privacy`) and **Cookies** (`/cookies`) pages. They name this project's developer as the operator: change `src/web/src/lib/site.ts` and `src/web/src/features/legal/` to name yours, and point `sourceUrl` at your fork if you changed the code (AGPL section 13).
+5. On a platform that runs the image directly rather than through Docker Compose (Render, for example), the short names in this README such as `SUUNTO_CLIENT_ID` or `FORWARDED_HEADERS` are not read: set the setting names with `__` instead (`Suunto__ClientId`, `Suunto__ClientSecret`, `Suunto__SubscriptionKey`, `Suunto__RedirectUri`, `Google__ClientId`, `App__PublicBaseUrl`, `Hosting__ForwardedHeaders`, …). Point it at a managed database with `DATABASE_URL`. A Suunto sign-in that fails with `invalid_client` in the log usually means the client id or secret was pasted incompletely.
+6. Consider `ALLOWED_GOOGLE_EMAILS` / `ALLOWED_SUUNTO_USERNAMES`, and self-hosting BRouter and Open Topo Data (see Limitations), since all users share their fair-use quotas.
+7. Review the footer and the **Privacy and terms** (`/privacy`) and **Cookies** (`/cookies`) pages. They name this project's developer as the operator: change `src/web/src/lib/site.ts` and `src/web/src/features/legal/` to name yours, and point `sourceUrl` at your fork if you changed the code (AGPL section 13).
 
 The built-in rate limits are in memory and per API instance (see `Hosting:RateLimit:*`).
 
