@@ -20,6 +20,7 @@ public sealed class AccessControlTests(PostgresFixture pg)
     private static readonly string[] PublicEndpoints =
     [
         "GET /healthz",
+        "GET /api/links",
         "GET /auth/google",
         "GET /auth/login",
         "GET /auth/callback",

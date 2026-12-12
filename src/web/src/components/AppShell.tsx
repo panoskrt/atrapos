@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, Navigate, Outlet, useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
+import { useAppLinks } from '../lib/appLinks';
 import { useTheme } from '../lib/theme';
 import { useMe, useSignOut, type Me } from '../features/auth/useMe';
 import { useUpdateUserSettings, useUserSettings } from '../features/profile/userSettings';
@@ -10,6 +11,7 @@ import { Icon } from './Icon';
 import { SiteFooter } from './SiteFooter';
 import { Spinner } from './Spinner';
 import { toast, ToastHost } from './Toast';
+import { ZlapiLink } from './ZlapiLink';
 import styles from './AppShell.module.css';
 
 /** Guards the signed-in area and renders the top bar around it. */
@@ -64,6 +66,7 @@ function TopBar({ me }: { me: Me }) {
   const userSettings = useUserSettings();
   const updateSettings = useUpdateUserSettings();
   const suuntoActivity = useSuuntoActivity();
+  const links = useAppLinks();
   const activity = me.suuntoConnected ? suuntoActivity : null;
 
   return (
@@ -88,6 +91,12 @@ function TopBar({ me }: { me: Me }) {
           <Icon name="scissors" size={20} className={styles.navIcon} />
           <span className={styles.navLabel}>GPX tools</span>
         </NavLink>
+        <ZlapiLink
+          url={links.data?.zlapiUrl}
+          className={styles.navLink}
+          iconClassName={styles.navIcon}
+          labelClassName={styles.navLabel}
+        />
         {me.isAdmin && (
           <NavLink to="/admin" className={({ isActive }) => (isActive ? styles.navActive : styles.navLink)}>
             <Icon name="list" size={20} className={styles.navIcon} />

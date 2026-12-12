@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12
+
+### Added
+
+- A link to the companion zlAPI app, with its logo, on the login page and in the main menu. It opens in a new tab. Change the address with `ZLAPI_URL` (`App__ZlapiUrl` outside Docker Compose), or set it empty to hide the link.
+
 ## 2026-11-14
 
 ### Fixed

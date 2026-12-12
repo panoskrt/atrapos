@@ -164,6 +164,7 @@ Set these in `.env` for Docker Compose:
 | `REQUIRE_OAUTH_STATE` | | Default `true`: OAuth callbacks must carry the matching `state` |
 | `POSTGRES_PASSWORD` | | Database password; only takes effect before the database volume is first created |
 | `DATABASE_URL` | | Use an existing PostgreSQL/PostGIS database instead of the configured one: `postgres://user:password@host:port/database`, optionally `?sslmode=require`. Percent-encode special characters in the password. An explicit `ConnectionStrings__Db` takes precedence. For `docker run` of the API image or `dotnet run`; Docker Compose ignores it and uses its own `db` service |
+| `ZLAPI_URL` | | Default `https://zlapi.onrender.com/`: the zlAPI link on the login page and in the main menu, opened in a new tab (sets `App:ZlapiUrl`; elsewhere, e.g. Render, set `App__ZlapiUrl`). Empty hides the link; an invalid or non-http(s) value falls back to the default |
 | `MAX_UPLOAD_MB` | | Default `20`: largest GPX or FIT file accepted, in MB (sets `Uploads:MaxFileSizeMb`) |
 | `FORWARDED_HEADERS` | | Default `false`: set `true` behind a TLS reverse proxy so the client address and `https` scheme are trusted (`Hosting:ForwardedHeaders`) |
 | `TRUSTED_PROXIES` | | Comma-separated proxy IPs to trust for forwarded headers; empty trusts any sender, so only use that when the proxy is the sole way in |

@@ -3,6 +3,8 @@ import { Navigate, useSearchParams } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { SiteFooter } from '../../components/SiteFooter';
 import { Spinner } from '../../components/Spinner';
+import { ZlapiCard } from '../../components/ZlapiLink';
+import { useAppLinks } from '../../lib/appLinks';
 import { useMe } from './useMe';
 import styles from './LoginPage.module.css';
 
@@ -21,6 +23,7 @@ const ROUTE =
 
 export function LoginPage() {
   const me = useMe();
+  const links = useAppLinks();
   const [params] = useSearchParams();
   const error = params.get('error');
   const [opening, setOpening] = useState(false);
@@ -157,6 +160,8 @@ export function LoginPage() {
                 Google and Suunto sign-ins create separate app accounts.
               </li>
             </ul>
+
+            <ZlapiCard url={links.data?.zlapiUrl} className={styles.zlapi} />
           </div>
 
           <p className={styles.footer}>
